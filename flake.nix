@@ -98,6 +98,14 @@
                 homeManagerInput = home-manager-stable;
                 hostName = "urithiru";
                 system = "x86_64-linux";
+                extraModules = [
+                    # Remote nh diffs require dix >= 3.0.0. NixOS 26.05 ships 1.4.2.
+                    ({ pkgs, ... }: {
+                        environment.systemPackages = [
+                            nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.dix
+                        ];
+                    })
+                ];
             };
         };
 
