@@ -92,7 +92,7 @@ in
         "github.com/greenpau/caddy-security@v1.1.31"
       ];
 
-      hash = "sha256-UV92Viu8WE8mb11Ocos5no+sXoUPPpTOhfK0mdZXCw4=";
+      hash = "sha256-1NXHXpBgQQ5oAZiX9UK3y2nhPrl5NFpQkHpfxgiLMUQ=";
     };
 
     virtualHosts = builtins.listToAttrs [
