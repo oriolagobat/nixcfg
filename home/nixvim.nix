@@ -1,7 +1,11 @@
-{pkgs, nixvim, ...}: {
+{pkgs, nixvim, ...}:
+let
+  # Only share host packages when they match Nixvim's pinned release.
+  useGlobalPackages = pkgs.lib.trivial.release == nixvim.inputs.nixpkgs.lib.trivial.release;
+in {
   imports = [ nixvim.homeModules.nixvim ];
 
-  programs.nixvim = {
+  programs.nixvim = { pkgs, ... }: {
     enable = true;
     defaultEditor = true;
     viAlias = true;
@@ -9,7 +13,7 @@
     vimdiffAlias = true;
     colorscheme = "material-palenight";
     clipboard.register = "unnamedplus";
-    nixpkgs.useGlobalPackages = true;
+    nixpkgs.useGlobalPackages = useGlobalPackages;
 
     opts = {
       number = true;
