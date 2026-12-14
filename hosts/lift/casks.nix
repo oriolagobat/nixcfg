@@ -4,7 +4,7 @@
   "tailscale-app"
   "crossover"
   "steam"
-  "balenaetcher"
+  "etcher"
   "gog-galaxy"
   "playcover-community"
   "openvpn-connect"
