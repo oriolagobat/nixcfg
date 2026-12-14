@@ -15,6 +15,11 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        home-manager-stable = {
+            url = "github:nix-community/home-manager/release-26.05";
+            inputs.nixpkgs.follows = "nixpkgs-stable";
+        };
+
         nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
         nixvim.url = "github:nix-community/nixvim";
@@ -32,6 +37,7 @@
         nixpkgs-stable,
         nix-darwin,
         home-manager,
+        home-manager-stable,
         nix-homebrew,
         nixvim,
         sops-nix,
@@ -40,13 +46,16 @@
     let 
         user = "oriolagobat";
 
-        mkNixosHost = { nixpkgsInput ? nixpkgs, sops-nix, hostName, system, extraModules ? [ ] }:
+        mkNixosHost = { nixpkgsInput ? nixpkgs, homeManagerInput ? home-manager, sops-nix, hostName, system, extraModules ? [ ] }:
             nixpkgsInput.lib.nixosSystem {
                 inherit system;
                 modules = [
                 ./hosts/${hostName}/configuration.nix
                 ] ++ extraModules;
-                specialArgs = { inherit home-manager nixvim sops-nix user hostName nixarr; };
+                specialArgs = {
+                    inherit nixvim sops-nix user hostName nixarr;
+                    home-manager = homeManagerInput;
+                };
             };
     in
     {
@@ -86,6 +95,7 @@
             urithiru = mkNixosHost {
                 inherit sops-nix;
                 nixpkgsInput = nixpkgs-stable;
+                homeManagerInput = home-manager-stable;
                 hostName = "urithiru";
                 system = "x86_64-linux";
             };
