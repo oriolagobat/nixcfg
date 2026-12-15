@@ -37,29 +37,51 @@ in
       };
 
 
+
       dns = {
         bind_hosts = [
           "0.0.0.0"
           "::"
         ];
         port = 53;
+
+        # Encrypted upstream DNS
         upstream_dns = [
           "https://dns.quad9.net/dns-query"
         ];
+
         bootstrap_dns = [
           "9.9.9.9"
           "149.112.112.112"
           "2620:fe::fe"
           "2620:fe::9"
         ];
+
+        # Privacy and security
+        fallback_dns = [];
+        enable_dnssec = true;
+        edns_client_subnet.enabled = false;
+
+        allowed_clients = [
+          "127.0.0.0/8"
+          "::1/128"
+          "192.168.1.0/24"
+          "100.64.0.0/10"
+          "fd7a:115c:a1e0::/48"
+        ];
+
+        # Performance
         cache_enabled = true;
         cache_size = 67108864;
         cache_optimistic = true;
+
+        # Local reverse DNS
         use_private_ptr_resolvers = true;
         local_ptr_upstreams = [
           "192.168.1.1"
         ];
       };
+
 
       filtering = {
         protection_enabled = true;
